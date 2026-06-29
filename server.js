@@ -1,9 +1,11 @@
 import http from 'node:http'
+import { serveStatic } from './utils/serveStatic.js'
 
 const PORT = 8000
+const __dirname = import.meta.dirname
 
-const server = http.createServer((req, res) => {
-  res.end('Hello from the server!')
+const server = http.createServer(async (req, res) => {
+    await serveStatic(req, res, __dirname)
 })
 
 server.listen(PORT, () => console.log(`server running on port: ${PORT}`))
